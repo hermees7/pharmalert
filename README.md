@@ -74,7 +74,12 @@ journaliser d'identifiants.
 
 ## Lancer le projet
 
-### Avec Docker (recommandé)
+### Le plus simple (Mac)
+
+Installer Docker Desktop, l'ouvrir, puis dans le Terminal, depuis le dossier du projet : `./demarrer.sh`.
+Le script crée la configuration, démarre tout, importe la BDPM et ouvre http://localhost:3000.
+
+### Avec Docker (manuellement)
 
 ```bash
 cp .env.example .env        # puis renseigner SECRET_KEY et CREDENTIALS_ENCRYPTION_KEY
