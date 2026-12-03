@@ -182,6 +182,19 @@ def test_disabled_connector_is_never_scheduled(db, setup):
     assert wa.id not in sum(monitoring.due_watch_ids(db).values(), [])
 
 
+def test_cerp_connector_is_registered_but_disabled_until_authorized():
+    import pytest
+
+    from app.connectors import all_connectors, get_connector
+    from app.connectors.base import ConnectorNotAuthorizedError
+
+    cerp = get_connector("cerp_rouen")
+    assert cerp is not None and cerp.enabled is False and cerp.disabled_reason
+    assert all_connectors()[0].code == "cerp_rouen"  # premier grossiste proposé
+    with pytest.raises(ConnectorNotAuthorizedError):
+        cerp.check_availability(None, ["3400930000000"])
+
+
 def test_demo_alert_is_clearly_labelled(db, setup, sent_emails, monkeypatch):
     from app.connectors.demo import DemoConnector
 

@@ -84,8 +84,8 @@ export default function Home() {
         <div className="rounded-xl border border-blue-100 bg-blue-50 p-6 text-sm text-slate-700">
           <h2 className="font-semibold text-slate-900">Grossistes pris en charge</h2>
           <p className="mt-2">
-            OCP Pharmalia sera le premier grossiste connecté, dès que Phoenix OCP aura autorisé un canal d&apos;accès
-            (API ou automatisation autorisée). Alliance Healthcare, CERP et d&apos;autres suivront. PharmAlerte
+            La CERP Rouen sera le premier grossiste connecté, dès qu&apos;elle aura autorisé un canal d&apos;accès
+            (PharmaML, API ou automatisation autorisée). OCP, Alliance Healthcare et d&apos;autres suivront. PharmAlerte
             n&apos;utilise que des accès autorisés par les grossistes et ne contourne jamais leurs mesures de sécurité.
             En attendant, un grossiste de démonstration, aux statuts fictifs et clairement signalés, permet de
             découvrir le service.
