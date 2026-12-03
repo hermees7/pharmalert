@@ -1,14 +1,15 @@
 """Registre des connecteurs grossistes.
 
-Pour ajouter un grossiste (Alliance Healthcare, CERP...), créer une classe qui hérite de
+Pour ajouter un grossiste (Alliance Healthcare, autres CERP...), créer une classe qui hérite de
 `WholesalerConnector` dans ce dossier et l'ajouter à `_CONNECTORS`.
 """
 
 from app.connectors.base import WholesalerConnector
+from app.connectors.cerp import CerpRouenConnector
 from app.connectors.demo import DemoConnector
 from app.connectors.ocp import OcpConnector
 
-_CONNECTORS: dict[str, WholesalerConnector] = {c.code: c for c in (OcpConnector(), DemoConnector())}
+_CONNECTORS: dict[str, WholesalerConnector] = {c.code: c for c in (CerpRouenConnector(), OcpConnector(), DemoConnector())}
 
 
 def get_connector(code: str) -> WholesalerConnector | None:

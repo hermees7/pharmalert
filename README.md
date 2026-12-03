@@ -6,8 +6,10 @@ commandables.
 
 > **État actuel (MVP) :** tout fonctionne de bout en bout avec un **grossiste de démonstration** dont
 > les statuts sont **fictifs** et signalés « DÉMO » partout (interface, historique, emails, base de
-> données). Le connecteur **OCP Pharmalia** est prêt à être branché mais **désactivé** tant que
-> Phoenix OCP n'a pas autorisé par écrit un canal d'accès (API, PharmaML ou automatisation autorisée).
+> données). Le premier grossiste réel visé est la **CERP Rouen** (groupe Astera, portail Agora) : son
+> connecteur est prêt à être branché mais **désactivé** tant que la CERP n'a pas autorisé par écrit un
+> canal d'accès (PharmaML, API ou automatisation autorisée). Le connecteur **OCP Pharmalia** est dans le
+> même cas (les CGU d'OCP interdisent l'extraction automatisée sans accord écrit).
 > Voir l'analyse de faisabilité du projet.
 
 ## Fonctionnalités du MVP
@@ -122,7 +124,8 @@ spécialités.
 
 ## Avant la mise en production
 
-- Obtenir l'accord écrit de Phoenix OCP et implémenter le connecteur dans le canal autorisé.
+- Obtenir l'accord écrit de CERP Rouen / Astera (puis de Phoenix OCP) et implémenter le connecteur
+  dans le canal autorisé (`backend/app/connectors/cerp.py`, `ocp.py`).
 - Remplacer `create_all` par des migrations **Alembic**.
 - Déplacer la limitation des tentatives de connexion dans Redis (plusieurs instances).
 - `ENVIRONMENT=production`, `COOKIE_SECURE=true`, HTTPS, clé de chiffrement dans un coffre de secrets,
