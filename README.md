@@ -42,6 +42,26 @@ Celery Beat (toutes les 5 min) ──▶ Redis ──▶ Workers Celery ──�
 - **Connecteurs** : `backend/app/connectors/`. Un connecteur par grossiste, interface commune
   `WholesalerConnector.check_availability(credentials, cip13_list)`.
 
+### Source ANSM (signal national, sans identifiants)
+
+Le connecteur `ansm` (`backend/app/connectors/ansm.py`) lit la liste publique
+[Disponibilité des produits de santé — Médicaments](https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments)
+de l'ANSM. Ce n'est pas un grossiste : il indique le statut **national** déclaré pour les médicaments
+d'intérêt thérapeutique majeur, pas le stock d'une agence.
+
+| Libellé ANSM | Statut PharmAlerte |
+| --- | --- |
+| Rupture de stock | `rupture` |
+| Tension d'approvisionnement | `stock_limite` |
+| Remise à disposition | `disponible` (au niveau du laboratoire : délai possible jusqu'à l'officine) |
+| Arrêt de commercialisation | `ne_se_fait_plus` |
+| Absent de la liste | `a_confirmer` (l'absence ne prouve pas la disponibilité) |
+
+Accès vérifié le 03/12/2026 : robots.txt de l'ANSM ouvert (`Allow: /`), réutilisation selon le CRPA
+(L. 321-1 et suivants) en citant la source et la date de mise à jour, ce que fait chaque libellé
+(« ANSM, mis à jour le … »). Sobriété : liste en cache 1 h, fiches détaillées (codes CIP/CIS) en cache
+7 jours, 1 requête toutes les 2 s, 20 fiches au plus par vérification, vérification toutes les 4 h au plus.
+
 ### Statuts
 
 `disponible`, `stock_limite`, `rupture`, `manque_magasin`, `ne_se_fait_plus`, `a_confirmer`,

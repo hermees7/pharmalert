@@ -4,11 +4,12 @@ Pour ajouter un grossiste (Alliance Healthcare, CERP...), créer une classe qui 
 `WholesalerConnector` dans ce dossier et l'ajouter à `_CONNECTORS`.
 """
 
+from app.connectors.ansm import AnsmConnector
 from app.connectors.base import WholesalerConnector
 from app.connectors.demo import DemoConnector
 from app.connectors.ocp import OcpConnector
 
-_CONNECTORS: dict[str, WholesalerConnector] = {c.code: c for c in (OcpConnector(), DemoConnector())}
+_CONNECTORS: dict[str, WholesalerConnector] = {c.code: c for c in (AnsmConnector(), OcpConnector(), DemoConnector())}
 
 
 def get_connector(code: str) -> WholesalerConnector | None:
